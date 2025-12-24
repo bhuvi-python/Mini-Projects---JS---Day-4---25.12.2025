@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sum of Digits</title>
+</head>
+<body>
+
+<script>
+    // Take user input
+    let num = prompt("Enter a positive number:");
+    num = Number(num);
+
+    let sum = 0;
+
+    // Loop to extract and sum digits
+    while (num > 0) {
+        let digit = num % 10;       // Extract last digit
+        sum = sum + digit;         // Add digit to sum
+        num = Math.floor(num / 10); // Remove last digit
+    }
+
+    // Display result
+    document.write("<h2>Sum of Digits: " + sum + "</h2>");
+</script>
+
+</body>
+</html>

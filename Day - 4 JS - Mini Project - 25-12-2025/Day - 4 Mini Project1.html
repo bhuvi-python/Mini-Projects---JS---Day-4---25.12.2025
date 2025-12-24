@@ -1,0 +1,27 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Multiplication Table Generator</title>
+</head>
+<body>
+
+<script>
+    // User input
+    let num = Number(prompt("Enter a number to generate its multiplication table:"));
+
+    // Validation
+    if (isNaN(num)) {
+        document.write("<h3 style='color:red'>Invalid input! Please enter a number.</h3>");
+    } else {
+        document.write("<h2>Multiplication Table of " + num + "</h2>");
+
+        // Loop from 1 to 10
+        for (let i = 1; i <= 10; i++) {
+            document.write(num + " x " + i + " = " + (num * i) + "<br>");
+        }
+    }
+</script>
+
+</body>
+</html>

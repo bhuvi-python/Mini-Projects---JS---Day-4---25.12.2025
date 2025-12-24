@@ -1,0 +1,86 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Shopping Cart System</title>
+</head>
+<body>
+
+<script>
+    let cart = [];
+    let choice;
+
+    do {
+        choice = prompt(
+            "Shopping Cart Menu:\n" +
+            "1. Add Item\n" +
+            "2. Remove Item\n" +
+            "3. View Cart\n" +
+            "Type 'exit' to stop shopping"
+        );
+
+        // ADD ITEM
+        if (choice === "1") {
+            let itemName = prompt("Enter item name:");
+            let itemPrice = Number(prompt("Enter item price:"));
+
+            if (itemName && !isNaN(itemPrice)) {
+                cart.push({ name: itemName, price: itemPrice });
+                alert("Item added successfully!");
+            } else {
+                alert("Invalid item details!");
+            }
+        }
+
+        // REMOVE ITEM
+        else if (choice === "2") {
+            let removeItem = prompt("Enter item name to remove:");
+            let index = cart.findIndex(item => item.name === removeItem);
+
+            if (index !== -1) {
+                cart.splice(index, 1);
+                alert("Item removed successfully!");
+            } else {
+                alert("Item not found!");
+            }
+        }
+
+        // VIEW CART (alert only)
+        else if (choice === "3") {
+            if (cart.length === 0) {
+                alert("Cart is empty!");
+            } else {
+                let message = "Cart Items:\n";
+                let total = 0;
+
+                for (let i = 0; i < cart.length; i++) {
+                    message += cart[i].name + " - ₹" + cart[i].price + "\n";
+                    total += cart[i].price;
+                }
+
+                message += "\nTotal: ₹" + total;
+                alert(message);
+            }
+        }
+
+    } while (choice !== "exit");
+
+    // FINAL DISPLAY using document.write()
+    document.write("<h2>🛒 Final Cart Summary</h2>");
+
+    if (cart.length === 0) {
+        document.write("Your cart is empty.");
+    } else {
+        let total = 0;
+        for (let i = 0; i < cart.length; i++) {
+            document.write(cart[i].name + " - ₹" + cart[i].price + "<br>");
+            total += cart[i].price;
+        }
+        document.write("<hr><strong>Total Price: ₹" + total + "</strong>");
+    }
+
+    document.write("<br><br><h3>Thank you for shopping! 🛍️</h3>");
+</script>
+
+</body>
+</html>

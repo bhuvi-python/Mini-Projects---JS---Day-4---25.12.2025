@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Multiples of a Number Finder</title>
+</head>
+<body>
+
+<script>
+    // User input
+    let num = Number(prompt("Enter a number to find its multiples between 1 and 100:"));
+
+    // Validation
+    if (isNaN(num) || num <= 0) {
+        document.write("<h3 style='color:red'>Invalid input! Please enter a positive number.</h3>");
+    } else {
+        document.write("<h2>Multiples of " + num + " between 1 and 100</h2>");
+
+        // Loop to find multiples
+        for (let i = 1; i <= 100; i++) {
+            if (i % num === 0) {
+                document.write(i + "<br>");
+            }
+        }
+    }
+</script>
+
+</body>
+</html>

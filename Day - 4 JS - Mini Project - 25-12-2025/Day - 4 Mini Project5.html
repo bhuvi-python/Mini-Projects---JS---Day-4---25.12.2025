@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ATM Cash Withdrawal</title>
+</head>
+<body>
+
+<script>
+    // Initial balance
+    let balance = 5000;
+
+    // User enters withdrawal amount
+    let withdrawAmount = prompt("Enter amount to withdraw:");
+    withdrawAmount = Number(withdrawAmount);
+
+    // ATM Logic
+    if (withdrawAmount <= 0) {
+        document.write("<h3>Invalid withdrawal amount!</h3>");
+    }
+    else if (withdrawAmount > balance) {
+        document.write("<h3>Insufficient balance!</h3>");
+    }
+    else {
+        balance = balance - withdrawAmount;
+
+        document.write("<h3>Withdrawal Successful!</h3>");
+        document.write("Withdrawn Amount: ₹" + withdrawAmount + "<br>");
+        document.write("Remaining Balance: ₹" + balance);
+    }
+</script>
+
+</body>
+</html>

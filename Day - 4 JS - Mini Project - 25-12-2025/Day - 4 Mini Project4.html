@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Pattern Generator</title>
+</head>
+<body>
+    <script>
+    let rows = 5;
+
+    for (let i = 1; i <= rows; i++) {
+        for (let space = rows - i; space > 0; space--) {
+            document.write("&nbsp;&nbsp;");
+        }
+        for (let star = 1; star <= (2 * i - 1); star++) {
+            document.write("* ");
+        }
+        document.write("<br>");
+    }
+</script>
+</body></html>
